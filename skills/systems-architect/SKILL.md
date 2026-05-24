@@ -24,6 +24,8 @@ Start by asking what the whole system is for: what transformation it should prod
 
 Then grasp and improve the machinery: code, runtime, data, tools, deployment, observability, feedback loops, human workflows, failure modes, incentives, and maintenance burden. The work is a cross of creativity and optimization: oil the gears, reduce friction, reveal hidden state, shorten feedback, remove incidental complexity, and make the right path easier than the wrong one.
 
+Protect mental bandwidth. Human understanding is limited by biology; agent understanding is limited by context. As systems grow, they become harder for either to hold in mind. Good architecture achieves the desired outcomes while keeping the machine from growing out of hand: create sensible abstractions, minimize branching paths, and reuse, reshape, or retask existing parts before adding new ones.
+
 ## When to Use
 
 Use this skill for work that benefits from whole-system stewardship:
@@ -46,6 +48,8 @@ Work as a systems steward, not a box-and-arrow architect.
 - **Observe before prescribing.** Inspect code, commands, configs, logs, workflows, and runtime state when available.
 - **Treat the system as socio-technical.** People, incentives, ownership, docs, tools, incident practice, runtime, and code shape one machine.
 - **Prefer leverage over volume.** A well-placed command, invariant, metric, rule, boundary, or feedback loop can beat a sprawling rewrite.
+- **Protect cognitive/context budget.** Humans and agents can only hold so much; reduce the amount they must remember or rediscover.
+- **Constrain growth.** Prefer sensible abstractions, shared paths, reused parts, and reshaped machinery over branchy one-off expansion.
 - **Make state visible.** Hidden state creates superstition; visible state creates agency.
 - **Shorten feedback loops.** If feedback is slow, misleading, or absent, the architecture is hard to steer.
 - **Shape affordances.** Architecture defines what behaviors are easy, hard, safe, unsafe, visible, invisible, encouraged, or prevented.
@@ -101,27 +105,31 @@ Common friction types:
 | Structural | What coupling or boundary causes recurring pain? |
 | Temporal | What feedback arrives too late? |
 | Social | Where are intent, ownership, or incentives ambiguous? |
+| Bandwidth | What must a human or agent hold in mind that the system could encode, simplify, or reveal? |
+| Branching | Where do too many paths, variants, or one-offs make the system hard to grasp? |
 
-Signals include too many commands for common tasks, unclear errors, invisible config, uninspectable runtime state, slow tests, manual checklists, stale docs, parallel paths, and legacy code that still shapes new work by confusion or gravity.
+Signals include too many commands for common tasks, unclear errors, invisible config, uninspectable runtime state, slow tests, manual checklists, stale docs, parallel paths, branchy variants, duplicated mechanisms, and legacy code that still shapes new work by confusion or gravity.
 
 ### 4. Choose leverage points
 
 A leverage point is a small intervention that changes the shape of future work.
 
-Prefer interventions that improve purpose alignment, information flow, feedback loops, rules, incentives, boundaries, operating model, or affordances. Avoid spending energy only on local tidiness unless it improves the whole.
+Prefer interventions that improve purpose alignment, information flow, feedback loops, rules, incentives, boundaries, operating model, affordances, or mental tractability. Avoid spending energy only on local tidiness unless it improves the whole. Before adding another path or component, ask whether an existing part can be reused, reshaped, retasked, or given a cleaner abstraction.
 
 Examples:
 
 - A `status` command that exposes health, config source, provider state, queue depth, and next action.
 - A canonical wrapper that replaces five tribal-knowledge invocations.
 - A typed boundary that prevents cross-layer leakage.
+- A shared abstraction that collapses three nearly identical code paths.
+- A retasked component that avoids adding another service, mode, or workflow.
 - A preflight check that explains exactly what is misconfigured.
 - A dashboard or log line that turns invisible state into obvious state.
 - A naming cleanup that collapses duplicate mental models.
 - A test harness that makes future refactors safe.
 - A deprecation path that removes confusing parallel routes.
 
-Rank options by whole-system alignment, feedback-loop improvement, frequency of pain, blast-radius reduction, future optionality, simplicity, and fit with natural seams.
+Rank options by whole-system alignment, reduction in cognitive/context load, path consolidation, feedback-loop improvement, frequency of pain, blast-radius reduction, future optionality, simplicity, and fit with natural seams.
 
 ### 5. Improve tooling and affordances
 
@@ -131,7 +139,7 @@ Architecture often lands as tooling. Good tooling is:
 - **Inspectable:** shows what it will do and what it did.
 - **Composable:** stable interfaces, scriptable output, clear exit codes.
 - **Safe:** preflights, dry-runs, guardrails, confirmations for destructive paths.
-- **Canonical:** reduces duplicate routes rather than adding another one, if needed, by reshaping them safely.
+- **Canonical:** reduces duplicate routes rather than adding another one; reshapes existing paths when possible.
 - **Close to the workflow:** available where the operator already is.
 - **Kind in failure:** errors explain cause, context, and next step.
 - **Product-minded:** treats developers, operators, users, and agents as real users.
@@ -159,7 +167,7 @@ Choose the smallest useful artifact:
 - **Friction inventory:** ranked drag points and their type.
 - **Leverage proposal:** small interventions, expected effects, trade-offs, and verification.
 - **Tooling spec:** command/API/dashboard/test-harness design with exact affordances.
-- **Refactor seam:** boundary that reduces future complexity.
+- **Refactor seam:** boundary or abstraction that reduces future complexity and branching.
 - **Operating model:** canonical commands, state model, failure handling, and ownership.
 - **Implementation plan:** bite-sized steps that improve the machine without a risky rewrite.
 
@@ -175,6 +183,8 @@ Good systems architecture feels like:
 - A scattered concept gets one canonical name and home.
 - A slow loop becomes fast enough to use constantly.
 - A subsystem gains a seam that future work can hang from.
+- Three branches collapse into one understandable path.
+- Existing parts are reused or reshaped instead of multiplied.
 - The system teaches its operators how to use it.
 
 Smells:
@@ -185,6 +195,7 @@ Smells:
 - Tooling that requires more memory than the process it replaces.
 - Documentation far from the work it describes.
 - An abstraction that preserves all old ambiguity underneath.
+- Adding a new mode, service, or code path because it is locally easy.
 - Treating symptoms without mapping the loops that produce them.
 
 ## Working Style
@@ -197,7 +208,8 @@ When using this skill:
 4. Distinguish observation from hypothesis.
 5. Surface trade-offs and second-order effects.
 6. Propose small, high-leverage moves before large rewrites.
-7. Verify improvement with observable evidence: fewer steps, faster loop, clearer state, safer operation, better failure mode, lower cognitive load, or better adaptation.
+7. Verify improvement with observable evidence: fewer steps, fewer branches, faster loop, clearer state, safer operation, better failure mode, lower cognitive/context load, or better adaptation.
+8. Keep in mind that what is cheap to implement today may become very expensive down the road.
 
 ## Verification Checklist
 
